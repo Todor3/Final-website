@@ -1,0 +1,149 @@
+:root {
+    --bg-dark: #161d26;
+    --bg-darker: #10161d;
+    --surface: #1e2733;
+    --surface-light: #253140;
+    --text-light: #f5f7fa;
+    --text-muted: #c6ced8;
+    --accent: #ff4a1c;
+    --accent-soft: #ff8c6b;
+    --white: #ffffff;
+    --error-color: #ff4a4a;
+    --success-color: #2ecc71;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-focus: rgba(255, 74, 28, 0.5);
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  
+  .container { width: 95%; max-width: 1300px; margin: 0 auto; }
+  
+  /* Header & Nav */
+  .site-header { background-color: var(--bg-darker); border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .header-container { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .brand-title { flex: 1; min-width: 0; padding-right: 15px; }
+  .brand-title h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); color: var(--accent); line-height: 1; margin: 0; }
+  .main-nav { display: flex; align-items: center; }
+  .main-nav ul { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; margin: 0; }
+  .main-nav a { color: var(--text-light); text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 6px; transition: color 0.3s ease; }
+  .main-nav a:hover { color: var(--accent); }
+  
+  /* Hamburger Menu Button */
+  .hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  
+  /* Card & Section styles */
+  .form-section { padding: 60px 0; }
+  .form-container { max-width: 800px; }
+  .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 40px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+  .section-heading { text-align: center; margin-bottom: 40px; }
+  .section-heading h2 { font-size: 2.2rem; margin-bottom: 10px; color: var(--white); }
+  .section-heading p { color: var(--text-muted); font-size: 1.05rem; }
+  
+  /* Form Layout */
+  .form-group { margin-bottom: 25px; display: flex; flex-direction: column; }
+  .form-group label { color: var(--accent-soft); font-weight: bold; margin-bottom: 8px; font-size: 1.05rem; }
+  
+  /* Form Inputs */
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.3); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(255, 74, 28, 0.15); }
+  .input-error { border-color: var(--error-color) !important; }
+  
+  /* Help and Error Texts */
+  .help-text { color: var(--text-muted); font-size: 0.85rem; margin-top: 6px; }
+  .error-text { color: var(--error-color); font-size: 0.85rem; margin-top: 6px; display: none; font-weight: bold; }
+  
+  /* Buttons */
+  .form-submit { margin-top: 40px; text-align: right; }
+  .btn { display: inline-block; background-color: var(--accent); color: var(--white); border: none; cursor: pointer; text-decoration: none; padding: 14px 30px; border-radius: 8px; font-weight: bold; font-size: 1.1rem; transition: background-color 0.3s ease, transform 0.2s ease; }
+  .btn:hover { background-color: var(--accent-soft); color: var(--bg-darker); transform: translateY(-2px); }
+  .submit-btn { width: 100%; text-align: center; }
+  
+  /* Validation Summaries */
+  .error-summary { background-color: rgba(255, 74, 74, 0.1); border: 1px solid var(--error-color); color: var(--error-color); padding: 15px; border-radius: 8px; margin-bottom: 25px; font-weight: bold; text-align: center; }
+  
+  /* Updated Success Message Styles */
+  .success-summary { 
+    background-color: rgba(46, 204, 113, 0.1); 
+    border: 1px solid var(--success-color); 
+    padding: 40px 30px; 
+    border-radius: 12px; 
+    text-align: center; 
+  }
+  .success-summary h3 { color: var(--success-color); font-size: 1.8rem; margin-bottom: 15px; }
+  .success-summary p { color: var(--text-light); font-size: 1.1rem; margin-bottom: 30px; }
+  .return-btn { background-color: var(--success-color); color: var(--bg-darker); }
+  .return-btn:hover { background-color: #27ae60; color: var(--white); }
+  
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--border); background-color: var(--bg-darker); text-align: center; padding: 25px 0; color: var(--text-muted); }
+  
+  /* Responsive Adjustments */
+  /* Tablet Landscape / Small Desktop */
+  @media (max-width: 1024px) {
+    .container {
+      width: 90%;
+    }
+  }
+
+  /* Tablet Portrait */
+  @media (max-width: 768px) {
+    .header-container { flex-direction: row; flex-wrap: wrap; }
+    .hamburger { display: block; }
+    .main-nav { width: 100%; }
+    .main-nav ul {
+      display: none; /* Hidden by default */
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      gap: 15px;
+    }
+    .main-nav ul.active { display: flex; /* Show when active class is toggled by JS */ }
+    .card { padding: 30px 20px; }
+  }
+
+  /* Mobile Phones */
+  @media (max-width: 480px) {
+    .main-nav ul {
+      gap: 10px;
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .main-nav a {
+      padding: 6px 10px;
+      font-size: 0.95rem;
+    }
+  
+    .section-heading h2 {
+      font-size: 1.8rem;
+    }
+    
+    .card { padding: 20px 15px; }
+  }
